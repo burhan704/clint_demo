@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Product Order</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .product { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; }
+    button { padding: 10px 15px; margin-top: 5px; cursor: pointer; }
+    #orderForm { display: none; border: 1px solid #aaa; padding: 20px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Our Products</h1>
+
+  <div class="product">
+    <h3>Product A</h3>
+    <p>Price: $10</p>
+    <button onclick="buyProduct('Product A', 10)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <h3>Product B</h3>
+    <p>Price: $20</p>
+    <button onclick="buyProduct('Product B', 20)">Buy Now</button>
+  </div>
+
+  <div class="product">
+    <h3>Product C</h3>
+    <p>Price: $30</p>
+    <button onclick="buyProduct('Product C', 30)">Buy Now</button>
+  </div>
+
+  <form id="orderForm">
+    <h2>Order Form</h2>
+    <p id="selectedProduct"></p>
+
+    <label>Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Address:</label><br>
+    <textarea name="address" required></textarea><br><br>
+
+    <input type="hidden" name="product" id="productInput">
+    <input type="hidden" name="price" id="priceInput">
+
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <p id="message"></p>
+
+  <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    // Public Key দিয়ে ইনিশিয়ালাইজ
+    emailjs.init("YBQjrNN-6dTed-6xO"); // EmailJS → Integration → Public Key
+
+    function buyProduct(name, price){
+      document.getElementById('orderForm').style.display = "block";
+      document.getElementById('selectedProduct').innerText = "You selected: " + name + " ($" + price + ")";
+      document.getElementById('productInput').value = name;
+      document.getElementById('priceInput').value = price;
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(event){
+      event.preventDefault();
+
+      // 
+      emailjs.sendForm('service_vmloqul', 'template_9n1r2z3', this)
+      .then(function(){
+          document.getElementById('message').innerText = "Order sent successfully!";
+          document.getElementById('orderForm').reset();
+          document.getElementById('orderForm').style.display = "none";
+      }, function(error){
+          document.getElementById('message').innerText = "Failed to send order. Try again.";
+          console.log(error);
+      });
+    });
+  </script>
+</body>
+</html>
